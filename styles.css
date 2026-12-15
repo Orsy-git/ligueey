@@ -76,6 +76,15 @@
 .analytics-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}.analytics-panel{min-width:0}.analytics-panel .panel-header{align-items:flex-start}.analytics-description{margin:6px 0 0;color:#858d86;font-size:10px;line-height:1.5}.analytics-chart{display:grid;gap:12px}.analytics-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(60px,1.3fr) 32px;align-items:center;gap:10px;min-width:0}.analytics-label{overflow-wrap:anywhere;color:#59635c;font-size:10px}.analytics-track{height:8px;overflow:hidden;border-radius:20px;background:#f0eee9}.analytics-fill{display:block;height:100%;min-width:0;border-radius:inherit;background:var(--orange);transition:width .3s ease}.analytics-count{color:#303b33;font-size:10px;text-align:right}.analytics-grid .empty-state{padding:18px 8px}.analytics-grid .empty-state p{margin:0}
 @media(max-width:680px){.analytics-grid{grid-template-columns:1fr;gap:12px}.analytics-row{grid-template-columns:minmax(82px,1fr) minmax(48px,1.1fr) 30px;gap:7px}.analytics-label{font-size:9px}}
 .auth-layout .brand{gap:12px;font-size:60px;letter-spacing:-1.2px}.auth-layout .brand-mark{width:60px;height:60px;border-radius:13px;font-size:23px}
+.ui-icon{display:inline-block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.nav-icon{display:grid;place-items:center}
+.nav-icon .ui-icon{width:17px;height:17px}
+.stat-icon .ui-icon,.help-icon .ui-icon{width:16px;height:16px}
+.empty-icon .ui-icon{width:26px;height:26px}
+.approval-icon .ui-icon{width:28px;height:28px}
+.support-promo-icon .ui-icon{width:22px;height:22px}
+.document-link strong .ui-icon{width:16px;height:16px;margin-right:5px}
+@media(max-width:680px){html{-webkit-text-size-adjust:100%}input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea,.control{min-width:0;max-width:100%;font-size:16px}.auth-panel,.auth-card,.page-content{min-width:0;max-width:100%}}
 .auth-story{background:#EC6D00}
 .story-slideshow{position:absolute;inset:0;z-index:0;overflow:hidden;background:#b84b0e;pointer-events:none}
 .auth-story>.brand{position:relative;z-index:3;text-shadow:0 2px 12px rgba(0,0,0,.45)}

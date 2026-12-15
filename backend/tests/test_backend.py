@@ -862,8 +862,8 @@ def test_analytics_returns_aggregated_profile_counts() -> None:
     assert {"label": "Femme", "count": 1} in result["sexes"]
     assert {"label": "Non renseigné", "count": 1} in result["sexes"]
     assert {"label": "25–34 ans", "count": 1} in result["age_groups"]
-    assert {"label": "Dakar — Dakar", "count": 1} in result["cities"]
-    assert {"label": "Dakar — Plateau", "count": 1} in result["neighborhoods"]
+    assert {"label": "Dakar - Dakar", "count": 1} in result["cities"]
+    assert {"label": "Dakar - Plateau", "count": 1} in result["neighborhoods"]
     assert len(result["registrations_by_month"]) == 12
     assert sum(item["count"] for item in result["registrations_by_month"]) == 2
     assert not {"email", "full_name", "address"} & result.keys()
@@ -885,7 +885,7 @@ def test_analytics_export_is_excel_with_all_aggregated_sheets(monkeypatch) -> No
         "age_groups": [{"label": "25–34 ans", "count": 1}],
         "regions": [{"label": "Dakar", "count": 1}],
         "cities": [{"label": "=1+1", "count": 1}],
-        "neighborhoods": [{"label": "Dakar — Plateau", "count": 1}],
+        "neighborhoods": [{"label": "Dakar - Plateau", "count": 1}],
         "professional_situations": [{"label": "Entrepreneur / indépendant", "count": 1}],
         "registrations_by_month": [{"month": "2026-10", "count": 2}],
     }

@@ -1,4 +1,4 @@
-import { api, hasAccessToken, setAccessToken } from "./api.js?v=20261215-multirole-portals-v2";
+import { api, hasAccessToken, setAccessToken } from "./api.js?v=20261215-mobile-input-v1";
 const STATUS = {
   draft: "Brouillon", submitted: "Soumis", review: "En instruction",
   needs_info: "Complément requis", approved: "Validé", transmitted: "Transmis",
@@ -78,20 +78,40 @@ const SUPPORT_DETAIL_VALUE_LABELS = {
     no_experience: "Sans expérience"
   }
 };
+const ICON_PATHS = {
+  home: '<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>',
+  folder: '<path d="M3 6h7l2 2h9v10H3z"/><path d="M3 11h18"/>',
+  support: '<path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 12H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6z"/><path d="M20 12h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-6z"/><path d="M18 19c-.8 1.3-2.2 2-4 2"/>',
+  message: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2z"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1z"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 15a5 5 0 0 1 3 4v1"/>',
+  admin: '<path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  trend: '<path d="m4 16 6-6 4 4 6-7"/><path d="M14 7h6v6"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  location: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  document: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v6h5M9 13h7M9 17h7"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>'
+};
+function iconSvg(name) {
+  if (!Object.hasOwn(ICON_PATHS, name)) throw new Error(`Icône inconnue : ${name}`);
+  return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
+}
 const NAV_APPLICANT = [
-  ["dashboard", "⌂", "Vue d'ensemble"], ["projects", "▤", "Mes dossiers"],
-  ["support", "♡", "Accompagnement"], ["messages", "✉", "Messages"], ["profile", "◉", "Mon profil"]
+  ["dashboard", "home", "Vue d'ensemble"], ["projects", "folder", "Mes dossiers"],
+  ["support", "support", "Accompagnement"], ["messages", "message", "Messages"], ["profile", "user", "Mon profil"]
 ];
 const NAV_CANDIDATE = [
-  ["dashboard", "⌂", "Mon espace emploi"], ["profile", "◉", "Mon profil"]
+  ["dashboard", "home", "Mon espace emploi"], ["profile", "user", "Mon profil"]
 ];
 const NAV_RECRUITER = [
-  ["dashboard", "⌂", "Mon espace recrutement"], ["candidates", "◎", "Rechercher des candidats"]
+  ["dashboard", "home", "Mon espace recrutement"], ["candidates", "users", "Rechercher des candidats"]
 ];
 const NAV_ADMIN = [
-  ["dashboard", "⌂", "Vue d'ensemble"], ["projects", "▤", "Dossiers financement"],
-  ["support", "♡", "Accompagnements"], ["users", "◉", "Clients inscrits"], ["recruiters", "◎", "Recruteurs"],
-  ["admin_accounts", "♙", "Comptes administrateurs"]
+  ["dashboard", "home", "Vue d'ensemble"], ["projects", "folder", "Dossiers financement"],
+  ["support", "support", "Accompagnements"], ["users", "users", "Clients inscrits"], ["recruiters", "users", "Recruteurs"],
+  ["admin_accounts", "admin", "Comptes administrateurs"]
 ];
 const PERMISSION_LABELS = {
   finance: "Instruction des dossiers de financement",
@@ -502,7 +522,7 @@ function renderNav() {
           ? (state.user?.recruiter_approved ? NAV_RECRUITER : NAV_RECRUITER.filter(([id]) => id === "dashboard"))
           : NAV_APPLICANT;
   $("#main-nav").innerHTML = items.map(([id, icon, label]) =>
-    `<button class="nav-item${state.page === id ? " active" : ""}" data-page="${id}"><span class="nav-icon">${icon}</span><span>${label}</span></button>`
+    `<button class="nav-item${state.page === id ? " active" : ""}" data-page="${id}"><span class="nav-icon">${iconSvg(icon)}</span><span>${label}</span></button>`
   ).join("");
   $("#main-nav").querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => navigate(button.dataset.page)));
 }
@@ -539,7 +559,7 @@ async function navigate(page) {
     animateContent();
   } catch (error) {
     console.error(error);
-    target.innerHTML = `<div class="panel empty-state"><div class="empty-icon">!</div><strong>Impossible de charger cette page</strong><p>${esc(error.message)}</p><button class="button button-secondary button-small" id="retry-page">Réessayer</button></div>`;
+    target.innerHTML = `<div class="panel empty-state"><div class="empty-icon">${iconSvg("alert")}</div><strong>Impossible de charger cette page</strong><p>${esc(error.message)}</p><button class="button button-secondary button-small" id="retry-page">Réessayer</button></div>`;
     $("#retry-page").addEventListener("click", () => navigate(page));
   }
 }
@@ -571,7 +591,7 @@ function pageHeader(kicker, title, description, action = "") {
 }
 
 function statsCards(items) {
-  return `<div class="stats-grid">${items.map(([label, value, foot, icon]) => `<article class="stat-card"><div class="stat-top"><span>${esc(label)}</span><span class="stat-icon">${icon}</span></div><div class="stat-value">${esc(String(value))}</div><div class="stat-foot">${esc(foot)}</div></article>`).join("")}</div>`;
+  return `<div class="stats-grid">${items.map(([label, value, foot, icon]) => `<article class="stat-card"><div class="stat-top"><span>${esc(label)}</span><span class="stat-icon">${iconSvg(icon)}</span></div><div class="stat-value">${esc(String(value))}</div><div class="stat-foot">${esc(foot)}</div></article>`).join("")}</div>`;
 }
 
 function statusPill(status) {
@@ -595,30 +615,30 @@ function statusSelector(currentStatus, availableStatuses = [], statusOrder = [],
 
 function projectsTable(projects, admin = false, limit = 0) {
   const rows = limit ? projects.slice(0, limit) : projects;
-  if (!rows.length) return `<div class="empty-state"><div class="empty-icon">▤</div><strong>Aucune demande de financement pour le moment</strong><p>Commencez ici pour déposer votre demande de financement.</p>${admin ? "" : `<button class="button button-secondary button-small" data-action="new-project">Nouvelle demande de financement</button>`}</div>`;
+  if (!rows.length) return `<div class="empty-state"><div class="empty-icon">${iconSvg("folder")}</div><strong>Aucune demande de financement pour le moment</strong><p>Commencez ici pour déposer votre demande de financement.</p>${admin ? "" : `<button class="button button-secondary button-small" data-action="new-project">Nouvelle demande de financement</button>`}</div>`;
   return `<div class="table-wrap"><table class="data-table"><thead><tr><th>PROJET</th>${admin ? "<th>PORTEUR</th>" : ""}<th>MONTANT</th><th>STATUT</th><th>MODIFIÉ</th><th></th></tr></thead><tbody>${rows.map((project) => `<tr><td><div class="table-primary">${esc(project.title)}</div><div class="table-secondary">${esc(project.sector || "Secteur non précisé")}</div></td>${admin ? `<td>${esc(project.profiles?.full_name || project.companies?.name || "Porteur")}</td>` : ""}<td>${formatMoney(project.amount_requested)}</td><td>${statusPill(project.status)}</td><td>${formatDate(project.updated_at)}</td><td><button class="detail-button" data-project-id="${esc(project.id)}">Détails ↗</button></td></tr>`).join("")}</tbody></table></div>`;
 }
 
 function supportSummary(supports) {
   const active = supports.find((item) => !["closed", "rejected", "transferred"].includes(item.status));
-  const supportIcon = `<span class="support-promo-icon" aria-hidden="true">♡</span>`;
+  const supportIcon = `<span class="support-promo-icon" aria-hidden="true">${iconSvg("support")}</span>`;
   const content = active
     ? `<div class="support-active-card"><div class="support-active-top">${supportIcon}<div><span class="support-eyebrow">VOTRE DEMANDE EN COURS</span><strong>${esc(ACCOMPANYMENT[active.support_type] || "Accompagnement")}</strong><small>${esc(STATUS[active.status] || active.status)} · ${formatDate(active.updated_at)}</small></div></div><p>${esc(active.project_description || "Votre demande est suivie par l'équipe LIGUËËY.")}</p><button class="button support-cta" data-page-link="support">Suivre mon accompagnement <span>↗</span></button></div>`
     : `<div class="support-promo">${supportIcon}<span class="support-eyebrow">UN COUP DE POUCE POUR VOTRE PROJET</span><h3>On avance ensemble ?</h3><p>Création d'entreprise, stratégie ou recherche d'emploi : notre équipe vous aide à passer à la prochaine étape.</p><button class="button support-cta" data-action="new-support">Découvrir l'accompagnement <span>↗</span></button><small>Un premier échange pour faire le point sur vos besoins.</small></div>`;
-  return `<article class="panel support-panel"><div class="panel-header"><h2 class="panel-title">Votre accompagnement</h2><span class="stat-icon">♡</span></div>${content}</article>`;
+  return `<article class="panel support-panel"><div class="panel-header"><h2 class="panel-title">Votre accompagnement</h2><span class="stat-icon">${iconSvg("support")}</span></div>${content}</article>`;
 }
 
 async function renderDashboard(target) {
   if (!state.isAdmin && state.profileType === "job_seeker") {
     const profile = await api.candidateProfile();
-    target.innerHTML = `${pageHeader("ESPACE CANDIDAT", `Bonjour ${state.profile?.full_name?.split(" ")[0] || "et bienvenue"}`, "Valorisez vos compétences et préparez votre prochaine opportunité.")}<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow">${profile.published ? "PROFIL PUBLIÉ" : "VOTRE PROFIL EST PRIVÉ"}</span><h2>${profile.published ? "Votre profil peut être découvert." : "Faites-vous repérer par les recruteurs."}</h2><p>${profile.published ? "Les recruteurs vérifiés peuvent consulter votre profil." : "Publiez-le quand vous êtes prêt. Vous gardez le contrôle de sa visibilité."}</p></div><button class="button" data-page-link="profile">Compléter mon profil <span>↗</span></button></section>${statsCards([["Domaine", profile.employment_domain, "Domaine recherché", "◎"], ["Poste recherché", profile.desired_job_title, "Votre prochaine opportunité", "↗"], ["CV", profile.has_cv ? "Ajouté" : "À ajouter", "PDF privé jusqu'à publication", "▤"], ["Visibilité", profile.published ? "Publié" : "Privé", profile.published ? "Visible par les recruteurs vérifiés" : "Vous seul voyez ce profil", "◉"]])}<article class="panel"><div class="panel-header"><h2 class="panel-title">Votre profil professionnel</h2><button class="subtle-link" data-page-link="profile">Modifier mon profil ↗</button></div><p><strong>${esc(profile.desired_job_title)}</strong> · ${esc(profile.employment_domain)}</p><p class="helper-text">${esc(profile.skills || "Ajoutez vos compétences dans Mon profil pour mieux valoriser votre candidature.")}</p></article>`;
+    target.innerHTML = `${pageHeader("ESPACE CANDIDAT", `Bonjour ${state.profile?.full_name?.split(" ")[0] || "et bienvenue"}`, "Valorisez vos compétences et préparez votre prochaine opportunité.")}<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow">${profile.published ? "PROFIL PUBLIÉ" : "VOTRE PROFIL EST PRIVÉ"}</span><h2>${profile.published ? "Votre profil peut être découvert." : "Faites-vous repérer par les recruteurs."}</h2><p>${profile.published ? "Les recruteurs vérifiés peuvent consulter votre profil." : "Publiez-le quand vous êtes prêt. Vous gardez le contrôle de sa visibilité."}</p></div><button class="button" data-page-link="profile">Compléter mon profil <span>↗</span></button></section>${statsCards([["Domaine", profile.employment_domain, "Domaine recherché", "search"], ["Poste recherché", profile.desired_job_title, "Votre prochaine opportunité", "trend"], ["CV", profile.has_cv ? "Ajouté" : "À ajouter", "PDF privé jusqu'à publication", "document"], ["Visibilité", profile.published ? "Publié" : "Privé", profile.published ? "Visible par les recruteurs vérifiés" : "Vous seul voyez ce profil", "user"]])}<article class="panel"><div class="panel-header"><h2 class="panel-title">Votre profil professionnel</h2><button class="subtle-link" data-page-link="profile">Modifier mon profil ↗</button></div><p><strong>${esc(profile.desired_job_title)}</strong> · ${esc(profile.employment_domain)}</p><p class="helper-text">${esc(profile.skills || "Ajoutez vos compétences dans Mon profil pour mieux valoriser votre candidature.")}</p></article>`;
     bindPageActions(target);
     return;
   }
   if (!state.isAdmin && state.profileType === "recruiter") {
     const pending = !state.user?.recruiter_approved;
     target.innerHTML = pending
-      ? `${pageHeader("ESPACE RECRUTEUR", "Validation en cours", "Votre demande d'accès est bien enregistrée.")}<article class="panel approval-card"><span class="approval-icon">◷</span><h2>Nous vérifions votre compte</h2><p>L'équipe LIGUËËY validera les informations de votre organisation avant d'ouvrir la recherche de candidats. Vous pourrez ensuite filtrer les profils publiés par domaine et ville.</p><span class="status-pill" data-status="review">En attente de validation</span></article>`
+      ? `${pageHeader("ESPACE RECRUTEUR", "Validation en cours", "Votre demande d'accès est bien enregistrée.")}<article class="panel approval-card"><span class="approval-icon">${iconSvg("clock")}</span><h2>Nous vérifions votre compte</h2><p>L'équipe LIGUËËY validera les informations de votre organisation avant d'ouvrir la recherche de candidats. Vous pourrez ensuite filtrer les profils publiés par domaine et ville.</p><span class="status-pill" data-status="review">En attente de validation</span></article>`
       : `${pageHeader("ESPACE RECRUTEUR", `Bienvenue ${state.profile?.full_name?.split(" ")[0] || ""}`, "Trouvez des profils qui correspondent à vos besoins de recrutement.")}<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow">RECRUTEMENT</span><h2>Le bon talent, au bon endroit.</h2><p>Parcourez les profils que les candidats ont choisi de partager.</p></div><button class="button" data-page-link="candidates">Rechercher des candidats <span>↗</span></button></section><article class="panel"><h2 class="panel-title">Des profils publiés, un accès vérifié</h2><p class="helper-text">La recherche affiche uniquement les personnes ayant explicitement publié leur profil. Les CV restent protégés et accessibles aux recruteurs validés.</p></article>`;
     bindPageActions(target);
     return;
@@ -645,18 +665,18 @@ async function renderDashboard(target) {
     }
     if (canAdmin("finance")) {
       const total = projects.reduce((sum, project) => sum + Number(project.amount_requested || 0), 0);
-      stats.push(["Dossiers reçus", projects.length, "Depuis l'ouverture de la plateforme", "▤"]);
-      stats.push(["À instruire", projects.filter((p) => ["submitted", "review", "needs_info"].includes(p.status)).length, "Dossiers en cours de traitement", "◷"]);
-      stats.push(["Montant sollicité", formatMoney(total), "Cumul des demandes reçues", "↗"]);
+      stats.push(["Dossiers reçus", projects.length, "Depuis l'ouverture de la plateforme", "folder"]);
+      stats.push(["À instruire", projects.filter((p) => ["submitted", "review", "needs_info"].includes(p.status)).length, "Dossiers en cours de traitement", "clock"]);
+      stats.push(["Montant sollicité", formatMoney(total), "Cumul des demandes reçues", "trend"]);
       panels.push(`<article class="panel"><div class="panel-header"><h2 class="panel-title">Derniers dossiers reçus</h2><button class="subtle-link" data-page-link="projects">Tous les dossiers ↗</button></div>${projectsTable(projects, true, 6)}</article>`);
     }
     if (canAdmin("support")) {
-      stats.push(["Accompagnements", supports.length, `${inProgress} en cours`, "♡"]);
+      stats.push(["Accompagnements", supports.length, `${inProgress} en cours`, "support"]);
       panels.push(`<article class="panel"><div class="panel-header"><h2 class="panel-title">Demandes d'accompagnement</h2><button class="subtle-link" data-page-link="support">Tout voir ↗</button></div>${supportCards(supports.slice(0, 4), true)}</article>`);
     }
     if (canAdmin("users")) {
-      stats.push(["Clients inscrits", registeredUsers.length, "Comptes demandeurs créés", "◉"]);
-      stats.push(["Clients actifs", registeredUsers.filter((user) => user.is_active).length, "Accès actuellement actifs", "✓"]);
+      stats.push(["Clients inscrits", registeredUsers.length, "Comptes demandeurs créés", "users"]);
+      stats.push(["Clients actifs", registeredUsers.filter((user) => user.is_active).length, "Accès actuellement actifs", "check"]);
       if (state.isSuperAdmin) {
         const recentUsers = registeredUsers.slice(0, 5);
         panels.push(`<article class="panel"><div class="panel-header"><h2 class="panel-title">Derniers clients inscrits</h2><button class="subtle-link" data-page-link="users">Tous les clients ↗</button></div><div class="table-wrap"><table class="data-table"><thead><tr><th>CLIENT</th><th>ENTREPRISE</th><th>INSCRIPTION</th></tr></thead><tbody>${recentUsers.length ? recentUsers.map((user) => `<tr><td><div class="table-primary">${esc(user.full_name || "Sans nom")}</div><div class="table-secondary">${esc(user.email)}</div></td><td>${esc(user.companies?.[0]?.name || "Non formalisée")}</td><td>${formatDate(user.created_at)}</td></tr>`).join("") : `<tr><td colspan="3">Aucun client inscrit.</td></tr>`}</tbody></table></div></article>`);
@@ -670,9 +690,9 @@ async function renderDashboard(target) {
         "Suivez l'activité de la plateforme et les indicateurs correspondant à vos rôles.",
         exportButton
       );
-      stats.push(["Administrateurs actifs", adminAccounts.filter((account) => account.is_active).length, `${adminAccounts.length} compte${adminAccounts.length === 1 ? "" : "s"} au total`, "♙"]);
+      stats.push(["Administrateurs actifs", adminAccounts.filter((account) => account.is_active).length, `${adminAccounts.length} compte${adminAccounts.length === 1 ? "" : "s"} au total`, "admin"]);
       if (analytics) {
-        stats.push(["Localisation renseignée", analytics.location_profiles, "Profils avec ville et quartier", "⌖"]);
+        stats.push(["Localisation renseignée", analytics.location_profiles, "Profils avec ville et quartier", "location"]);
         analyticsPanels.push(analyticsChart("Répartition par sexe", "Réponses déclarées lors de l'inscription.", analytics.sexes));
         analyticsPanels.push(analyticsChart("Tranches d'âge estimées", "Estimation basée sur l'année de naissance renseignée.", analytics.age_groups));
         analyticsPanels.push(analyticsChart("Répartition par région", "Effectifs par région de résidence déclarée.", analytics.regions));
@@ -696,7 +716,7 @@ async function renderDashboard(target) {
     target.innerHTML = `${dashboardHeader || pageHeader("ESPACE ADMINISTRATEUR", "Vue d'ensemble", "Suivez l'activité de la plateforme et les indicateurs correspondant à vos rôles.")}${statsCards(stats)}${panels.length ? `<div class="content-grid">${panels.join("")}</div>` : `<article class="panel empty-state"><strong>Choisissez une section dans le menu.</strong><p>Votre compte n'a pas encore de rôle métier attribué.</p></article>`}`;
   } else {
     const total = projects.reduce((sum, project) => sum + Number(project.amount_requested || 0), 0);
-    target.innerHTML = `${pageHeader("VOTRE ESPACE ENTREPRENEUR", "Bonjour " + (state.profile?.full_name?.split(" ")[0] || "et bienvenue"), "Chaque étape vous rapproche de la concrétisation de votre projet.")}<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow">VOTRE PROCHAINE ÉTAPE</span><h2>Une idée en tête ? Construisons-la ensemble.</h2><p>Déposez votre demande de financement ou faites-vous accompagner par notre équipe.</p></div><button class="button" data-action="new-project">Démarrer une demande de financement <span>↗</span></button></section>${statsCards([["Mes dossiers", projects.length, `${openProjects} en cours`, "▤"], ["Montant sollicité", formatMoney(total), "Toutes vos demandes de financement", "↗"], ["Accompagnements", supports.length, `${inProgress} en cours`, "♡"], ["Profil", state.profile?.company_name || "À compléter", "Informations entreprise", "◉"]])}<div class="content-grid"><article class="panel"><div class="panel-header"><h2 class="panel-title">Mes demandes de financement récentes</h2><button class="subtle-link" data-page-link="projects">Voir toutes mes demandes ↗</button></div>${projectsTable(projects, false, 5)}</article>${supportSummary(supports)}</div>`;
+    target.innerHTML = `${pageHeader("VOTRE ESPACE ENTREPRENEUR", "Bonjour " + (state.profile?.full_name?.split(" ")[0] || "et bienvenue"), "Chaque étape vous rapproche de la concrétisation de votre projet.")}<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow">VOTRE PROCHAINE ÉTAPE</span><h2>Une idée en tête ? Construisons-la ensemble.</h2><p>Déposez votre demande de financement ou faites-vous accompagner par notre équipe.</p></div><button class="button" data-action="new-project">Démarrer une demande de financement <span>↗</span></button></section>${statsCards([["Mes dossiers", projects.length, `${openProjects} en cours`, "folder"], ["Montant sollicité", formatMoney(total), "Toutes vos demandes de financement", "trend"], ["Accompagnements", supports.length, `${inProgress} en cours`, "support"], ["Profil", state.profile?.company_name || "À compléter", "Informations entreprise", "user"]])}<div class="content-grid"><article class="panel"><div class="panel-header"><h2 class="panel-title">Mes demandes de financement récentes</h2><button class="subtle-link" data-page-link="projects">Voir toutes mes demandes ↗</button></div>${projectsTable(projects, false, 5)}</article>${supportSummary(supports)}</div>`;
   }
   bindPageActions(target);
 }
@@ -713,7 +733,7 @@ function analyticsChart(title, description, items) {
 }
 
 function supportCards(supports, admin = false) {
-  if (!supports.length) return `<div class="empty-state"><div class="empty-icon">♡</div><strong>Aucune demande d'accompagnement</strong><p>Les nouvelles demandes apparaîtront ici.</p></div>`;
+  if (!supports.length) return `<div class="empty-state"><div class="empty-icon">${iconSvg("support")}</div><strong>Aucune demande d'accompagnement</strong><p>Les nouvelles demandes apparaîtront ici.</p></div>`;
   return `<div>${supports.map((item) => `<div class="request-card"><div><strong>${esc(ACCOMPANYMENT[item.support_type] || "Accompagnement")}</strong><p>${admin ? `${esc(item.profiles?.full_name || "Porteur")} · ` : ""}${formatDate(item.created_at)}</p></div><div class="inline-actions">${statusPill(item.status)}<button class="detail-button" data-support-id="${esc(item.id)}">Détails ↗</button></div></div>`).join("")}</div>`;
 }
 
@@ -749,7 +769,7 @@ async function renderSupport(target) {
 
 async function renderMessages(target) {
   const messages = await api.messages();
-  target.innerHTML = `${pageHeader("ÉCHANGES", "Messages", "Les échanges avec l'équipe LIGUËËY concernant vos demandes.")}<article class="panel">${messages?.length ? `<div class="message-list">${messages.map((message) => `<div class="message-item"><strong>${esc(message.subject || (message.project_id ? "Dossier de financement" : "Échange avec LIGUËËY"))}</strong><p>${esc(message.body)}</p><small>${esc(message.sender_name || "")} · ${formatDate(message.created_at)}</small></div>`).join("")}</div>` : `<div class="empty-state"><div class="empty-icon">✉</div><strong>Pas encore de message</strong><p>Les demandes de compléments et les réponses de l'équipe apparaîtront ici.</p></div>`}</article>`;
+  target.innerHTML = `${pageHeader("ÉCHANGES", "Messages", "Les échanges avec l'équipe LIGUËËY concernant vos demandes.")}<article class="panel">${messages?.length ? `<div class="message-list">${messages.map((message) => `<div class="message-item"><strong>${esc(message.subject || (message.project_id ? "Dossier de financement" : "Échange avec LIGUËËY"))}</strong><p>${esc(message.body)}</p><small>${esc(message.sender_name || "")} · ${formatDate(message.created_at)}</small></div>`).join("")}</div>` : `<div class="empty-state"><div class="empty-icon">${iconSvg("message")}</div><strong>Pas encore de message</strong><p>Les demandes de compléments et les réponses de l'équipe apparaîtront ici.</p></div>`}</article>`;
 }
 
 async function renderProfile(target) {
@@ -819,12 +839,12 @@ async function renderCandidateProfile(target) {
 }
 
 function candidateCards(candidates) {
-  if (!candidates.length) return `<div class="empty-state"><div class="empty-icon">◎</div><strong>Aucun profil correspondant</strong><p>Essayez un autre domaine ou une autre ville.</p></div>`;
+  if (!candidates.length) return `<div class="empty-state"><div class="empty-icon">${iconSvg("search")}</div><strong>Aucun profil correspondant</strong><p>Essayez un autre domaine ou une autre ville.</p></div>`;
   return `<div class="candidate-grid">${candidates.map((candidate) => `<article class="candidate-card"><div class="candidate-card-top"><span class="candidate-avatar">${esc((candidate.full_name || "C").slice(0,1).toUpperCase())}</span><span class="status-pill" data-status="approved">${esc(candidate.availability === "immediate" ? "Disponible immédiatement" : candidate.availability === "one_month" ? "Disponible sous un mois" : "Disponibilité à convenir")}</span></div><h3>${esc(candidate.full_name)}</h3><p class="candidate-job">${esc(candidate.desired_job_title)}</p><p class="helper-text">${esc(candidate.employment_domain)} · ${esc(candidate.city || "Ville non précisée")}</p><p class="candidate-skills">${esc(candidate.skills || "Compétences non précisées")}</p><div class="candidate-card-footer"><span>${esc(({no_experience:"Sans expérience",beginner:"Débutant(e)",junior:"Moins de 2 ans",intermediate:"2 à 5 ans",experienced:"Plus de 5 ans"})[candidate.experience_level] || candidate.experience_level)}</span>${candidate.has_cv ? `<button class="detail-button" data-candidate-cv="${esc(candidate.user_id)}">Voir le CV ↓</button>` : `<span class="helper-text">Pas de CV partagé</span>`}</div></article>`).join("")}</div>`;
 }
 
 async function renderCandidateSearch(target) {
-  target.innerHTML = `${pageHeader("TALENTS LIGUËËY", "Rechercher des candidats", "Filtrez les profils publiés selon le domaine et la ville.")}<article class="panel"><form id="candidate-search-form" class="candidate-search-form"><label class="field">Domaine<select class="control" name="domain"><option value="">Tous les domaines</option>${EMPLOYMENT_SECTORS.filter((sector) => sector !== "Autre").map((sector) => `<option>${esc(sector)}</option>`).join("")}</select></label><label class="field">Ville<input class="control" name="city" maxlength="120" placeholder="Ex. Dakar"></label><button class="button button-primary" type="submit">Rechercher <span>⌕</span></button></form></article><section id="candidate-results" aria-live="polite"></section>`;
+  target.innerHTML = `${pageHeader("TALENTS LIGUËËY", "Rechercher des candidats", "Filtrez les profils publiés selon le domaine et la ville.")}<article class="panel"><form id="candidate-search-form" class="candidate-search-form"><label class="field">Domaine<select class="control" name="domain"><option value="">Tous les domaines</option>${EMPLOYMENT_SECTORS.filter((sector) => sector !== "Autre").map((sector) => `<option>${esc(sector)}</option>`).join("")}</select></label><label class="field">Ville<input class="control" name="city" maxlength="120" placeholder="Ex. Dakar"></label><button class="button button-primary" type="submit">Rechercher ${iconSvg("search")}</button></form></article><section id="candidate-results" aria-live="polite"></section>`;
   const search = async (filters = {}) => {
     const results = $("#candidate-results");
     results.innerHTML = `<article class="panel empty-state"><strong>Recherche des profils…</strong></article>`;
@@ -960,7 +980,7 @@ function projectDocumentsMarkup(documents = []) {
     groups.get(category).push(document);
   }
   return [...groups].map(([category, items]) =>
-    `<section class="document-category"><h4>${esc(category)}</h4>${items.map((document) => `<button class="document-link" data-document-path="${esc(document.storage_path)}"><strong>▧ ${esc(document.name)}</strong><span>Télécharger ↗</span></button>`).join("")}</section>`
+    `<section class="document-category"><h4>${esc(category)}</h4>${items.map((document) => `<button class="document-link" data-document-path="${esc(document.storage_path)}"><strong>${iconSvg("document")} ${esc(document.name)}</strong><span>Télécharger ↗</span></button>`).join("")}</section>`
   ).join("");
 }
 
@@ -1001,7 +1021,7 @@ async function saveProfile(event) {
 async function renderUsers(target) {
   const users = await api.users();
   const profileLabels = { entrepreneur: "Entrepreneur", job_seeker: "Demandeur d'emploi", recruiter: "Recruteur" };
-  target.innerHTML = `${pageHeader("COMMUNAUTÉ LIGUËËY", "Clients inscrits", "Consultez les profils entrepreneurs, candidats et recruteurs.")}<article class="panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>CLIENT</th><th>PROFIL</th><th>ENTREPRISE</th><th>SECTEUR</th><th>INSCRIPTION</th></tr></thead><tbody>${users?.length ? users.map((user) => `<tr><td><div class="table-primary">${esc(user.full_name || "Sans nom")}</div><div class="table-secondary">${esc(user.phone || "Téléphone non renseigné")}</div></td><td>${esc(profileLabels[user.profile_type] || "Entrepreneur")}</td><td>${esc(user.companies?.[0]?.name || "—")}</td><td>${esc(user.companies?.[0]?.sector || "-")}</td><td>${formatDate(user.created_at)}</td></tr>`).join("") : `<tr><td colspan="5">Aucun compte client inscrit.</td></tr>`}</tbody></table></div></article>`;
+  target.innerHTML = `${pageHeader("COMMUNAUTÉ LIGUËËY", "Clients inscrits", "Consultez les profils entrepreneurs, candidats et recruteurs.")}<article class="panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>CLIENT</th><th>PROFIL</th><th>ENTREPRISE</th><th>SECTEUR</th><th>INSCRIPTION</th></tr></thead><tbody>${users?.length ? users.map((user) => `<tr><td><div class="table-primary">${esc(user.full_name || "Sans nom")}</div><div class="table-secondary">${esc(user.phone || "Téléphone non renseigné")}</div></td><td>${esc(profileLabels[user.profile_type] || "Entrepreneur")}</td><td>${esc(user.companies?.[0]?.name || "-")}</td><td>${esc(user.companies?.[0]?.sector || "-")}</td><td>${formatDate(user.created_at)}</td></tr>`).join("") : `<tr><td colspan="5">Aucun compte client inscrit.</td></tr>`}</tbody></table></div></article>`;
 }
 
 async function renderRecruiters(target) {
@@ -1546,7 +1566,7 @@ async function bindDocumentLinks() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = button.dataset.documentName || button.querySelector("strong")?.textContent?.replace(/^▧\s*/, "") || "document";
+      link.download = button.dataset.documentName || button.querySelector("strong")?.textContent?.trim() || "document";
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
     } catch (error) {
@@ -1570,7 +1590,7 @@ async function showSupport(id) {
   const relatedProjectMarkup = relatedProject
     ? `<section class="linked-project-panel"><strong>Dossier de financement lié</strong>${canOpenRelatedProject ? `<button class="document-link" type="button" data-related-project="${esc(relatedProject.id)}"><strong>${esc(relatedProject.title)}</strong><span>${esc(STATUS[relatedProject.status] || relatedProject.status)} · Ouvrir ↗</span></button>` : `<p>${esc(relatedProject.title)} · ${esc(STATUS[relatedProject.status] || relatedProject.status)}</p>`}</section>`
     : "";
-  openDialog(`${dialogHeader("DEMANDE D'ACCOMPAGNEMENT", ACCOMPANYMENT[item.support_type] || "Accompagnement", `${state.isAdmin ? esc(item.profiles?.full_name || "Porteur") : "Soumise"} · ${formatDate(item.created_at)}`)}<div class="dialog-scroll"><div class="detail-grid"><div class="detail-item"><small>STATUT</small><strong>${STATUS[item.status] || item.status}</strong></div><div class="detail-item"><small>SECTEUR</small><strong>${esc(item.sector || "-")}</strong></div><div class="detail-item"><small>PROJET / RECHERCHE</small><strong>${esc(item.project_description)}</strong></div><div class="detail-item"><small>SITUATION ET BESOINS</small><strong>${esc(item.needs)}</strong></div><div class="detail-item"><small>DOCUMENTS DISPONIBLES</small><strong>${esc(item.available_documents || "-")}</strong></div>${state.isAdmin ? `<div class="detail-item"><small>CONTACT</small><strong>${esc(item.profiles?.full_name || "-")} · ${esc(item.profiles?.phone || "-")}</strong></div><div class="detail-item"><small>NOTES INTERNES</small><strong>${esc(review?.internal_notes || "Aucune note")}</strong></div>` : ""}</div>${supportDetailsMarkup(item.details || {})}${relatedProjectMarkup}<h3 class="form-section-title">Pièces jointes (${documents.length})</h3><div class="document-list">${documents.length ? documents.map((doc) => `<button class="document-link" data-document-path="${esc(doc.id)}"><strong>▧ ${esc(doc.name)}</strong><span>Télécharger ↗</span></button>`).join("") : `<p class="helper-text">Aucune pièce jointe.</p>`}</div>${actions}</div>`);
+  openDialog(`${dialogHeader("DEMANDE D'ACCOMPAGNEMENT", ACCOMPANYMENT[item.support_type] || "Accompagnement", `${state.isAdmin ? esc(item.profiles?.full_name || "Porteur") : "Soumise"} · ${formatDate(item.created_at)}`)}<div class="dialog-scroll"><div class="detail-grid"><div class="detail-item"><small>STATUT</small><strong>${STATUS[item.status] || item.status}</strong></div><div class="detail-item"><small>SECTEUR</small><strong>${esc(item.sector || "-")}</strong></div><div class="detail-item"><small>PROJET / RECHERCHE</small><strong>${esc(item.project_description)}</strong></div><div class="detail-item"><small>SITUATION ET BESOINS</small><strong>${esc(item.needs)}</strong></div><div class="detail-item"><small>DOCUMENTS DISPONIBLES</small><strong>${esc(item.available_documents || "-")}</strong></div>${state.isAdmin ? `<div class="detail-item"><small>CONTACT</small><strong>${esc(item.profiles?.full_name || "-")} · ${esc(item.profiles?.phone || "-")}</strong></div><div class="detail-item"><small>NOTES INTERNES</small><strong>${esc(review?.internal_notes || "Aucune note")}</strong></div>` : ""}</div>${supportDetailsMarkup(item.details || {})}${relatedProjectMarkup}<h3 class="form-section-title">Pièces jointes (${documents.length})</h3><div class="document-list">${documents.length ? documents.map((doc) => `<button class="document-link" data-document-path="${esc(doc.id)}"><strong>${iconSvg("document")} ${esc(doc.name)}</strong><span>Télécharger ↗</span></button>`).join("") : `<p class="helper-text">Aucune pièce jointe.</p>`}</div>${actions}</div>`);
   bindDocumentLinks();
   if (canOpenRelatedProject && relatedProject) {
     $("[data-related-project]").addEventListener("click", () => {

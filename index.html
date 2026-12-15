@@ -2,14 +2,14 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f6f5f1">
     <meta name="description" content="LIGUËËY facilite le financement et l'accompagnement des entrepreneurs.">
     <title>LIGUËËY - Financement & accompagnement</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./styles.css?v=20261215-multirole-portals-v1">
+    <link rel="stylesheet" href="./styles.css?v=20261215-mobile-input-v1">
   </head>
   <body>
     <div id="auth-view" class="auth-layout">
@@ -57,7 +57,7 @@
                 <h3 id="signup-step-title-0" class="signup-step-title">Quel espace souhaitez-vous rejoindre ?</h3>
                 <p class="signup-step-description">Votre profil détermine les services et le portail adaptés à vos besoins.</p>
                 <label class="field full-width">Nom complet<input id="signup-full-name" name="signupFullName" autocomplete="name" required placeholder="Ex. Awa Ndiaye"></label>
-                <label class="field full-width">Type de profil<select id="signup-profile-type" name="signupProfileType" required><option value="entrepreneur">Entrepreneur — financement et accompagnement</option><option value="job_seeker">Demandeur d'emploi — valoriser mon profil</option><option value="recruiter">Recruteur — rechercher des candidats</option></select></label>
+                <label class="field full-width">Type de profil<select id="signup-profile-type" name="signupProfileType" required><option value="entrepreneur">Entrepreneur - financement et accompagnement</option><option value="job_seeker">Demandeur d'emploi - valoriser mon profil</option><option value="recruiter">Recruteur - rechercher des candidats</option></select></label>
                 <div class="signup-step-actions"><span></span><button class="button button-primary" type="button" data-signup-next>Suivant <span>↗</span></button></div>
               </section>
               <section class="signup-step hidden" data-signup-step="1" aria-labelledby="signup-step-title-1">
@@ -113,7 +113,7 @@
         <div class="workspace-label">ESPACE <span id="workspace-role">DEMANDEUR</span></div>
         <nav id="main-nav" class="main-nav" aria-label="Navigation principale"></nav>
         <div class="sidebar-bottom">
-          <div class="help-card"><span class="help-icon">♡</span><strong>Besoin d'un coup de main ?</strong><p>Notre équipe vous accompagne à chaque étape.</p><a href="mailto:contact@ace.sn">Contacter l'équipe <span>↗</span></a></div>
+          <div class="help-card"><span class="help-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 12H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6z"/><path d="M20 12h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-6z"/><path d="M18 19c-.8 1.3-2.2 2-4 2"/></svg></span><strong>Besoin d'un coup de main ?</strong><p>Notre équipe vous accompagne à chaque étape.</p><a href="mailto:contact@ace.sn">Contacter l'équipe <span>↗</span></a></div>
           <button class="profile-button" id="profile-button"><span class="avatar" id="user-avatar">A</span><span class="profile-meta"><strong id="user-name">Mon compte</strong><small id="user-email"></small></span><span class="profile-more">···</span></button>
         </div>
       </aside>
@@ -126,6 +126,6 @@
     <dialog id="app-dialog" class="app-dialog"><div id="dialog-content"></div></dialog>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script type="module" src="./src/app.js?v=20261215-multirole-portals-v2"></script>
+    <script type="module" src="./src/app.js?v=20261215-mobile-input-v1"></script>
   </body>
 </html>

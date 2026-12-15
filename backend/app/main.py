@@ -1153,11 +1153,11 @@ async def user_analytics(
     )
     cities = categories(
         await grouped_counts(User.region, User.city),
-        lambda row: f"{row[0] or 'Région non renseignée'} — {row[1] or 'Ville non renseignée'}",
+        lambda row: f"{row[0] or 'Région non renseignée'} - {row[1] or 'Ville non renseignée'}",
     )
     neighborhoods = categories(
         await grouped_counts(User.region, User.city, User.neighborhood),
-        lambda row: f"{row[1] or 'Ville non renseignée'} — {row[2] or 'Quartier non renseigné'}",
+        lambda row: f"{row[1] or 'Ville non renseignée'} - {row[2] or 'Quartier non renseigné'}",
     )
 
     age_counts: dict[str, int] = {}
