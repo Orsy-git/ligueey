@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f1">
+    <meta name="description" content="LIGUËËY facilite le financement et l'accompagnement des entrepreneurs.">
+    <title>LIGUËËY - Financement & accompagnement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css?v=20261215-multirole-portals-v1">
+  </head>
+  <body>
+    <div id="auth-view" class="auth-layout">
+      <section class="auth-story">
+        <a class="brand brand-light" href="#" aria-label="LIGUËËY, accueil"><span class="brand-mark">L</span><span>LIGUËËY<span class="brand-dot">.</span></span></a>
+        <div class="story-slideshow" aria-hidden="true">
+          <img src="./img/peche.jfif" alt="">
+          <img src="./img/vendeur.jfif" alt="">
+          <img src="./img/march%C3%A9.jfif" alt="">
+          <img src="./img/m%C3%A9cano.jfif" alt="">
+          <img src="./img/driver.jfif" alt="">
+          <img src="./img/lutte.jfif" alt="">
+          <img src="./img/biker.jfif" alt="">
+          <img src="./img/cr.jfif" alt="">
+          <img src="./img/menage.jfif" alt="">
+          <img src="./img/t.jfif" alt="">
+        </div>
+        <div class="story-copy">
+          <span class="eyebrow">FAIRE GRANDIR LES IDÉES</span>
+          <h1>Votre projet mérite<br>de <em>prendre son envol.</em></h1>
+          <p>Un espace unique pour structurer votre projet, demander un financement et avancer avec les bons interlocuteurs.</p>
+        </div>
+        <div class="story-foot"><span class="story-line"></span><span>LIGUËËY · Sénégal</span></div>
+        <div class="story-decoration decoration-one"></div><div class="story-decoration decoration-two"></div>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-card">
+          <a class="brand brand-dark mobile-brand" href="#"><span class="brand-mark">L</span><span>LIGUËËY<span class="brand-dot">.</span></span></a>
+          <div class="auth-heading"><span class="eyebrow" id="auth-eyebrow">VOTRE ESPACE ENTREPRENEUR</span><h2 id="auth-title">Bienvenue</h2><p id="auth-subtitle">Connectez-vous pour retrouver vos dossiers.</p></div>
+          <div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login">Connexion</button><button class="auth-tab" data-auth-mode="signup">Créer un compte</button></div>
+          <form id="auth-form">
+            <div class="login-only" id="login-fields">
+              <label class="field">Adresse e-mail<input id="login-email" name="email" type="email" autocomplete="email" required placeholder="vous@entreprise.com"></label>
+              <label class="field">Mot de passe<span class="password-input-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="8 caractères minimum"><button class="password-toggle" type="button" data-toggle-password aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span></label>
+              <button class="button button-primary button-full" id="auth-submit" type="submit">Se connecter <span>↗</span></button>
+            </div>
+            <div class="signup-carousel signup-only hidden" id="signup-carousel">
+              <div class="signup-progress" aria-label="Étapes de création du compte">
+                <span class="signup-progress-step" data-progress-step="0"></span>
+                <span class="signup-progress-step" data-progress-step="1"></span>
+                <span class="signup-progress-step" data-progress-step="2"></span>
+                <span class="signup-progress-label" id="signup-progress-label" aria-live="polite">Étape 1 sur 3</span>
+              </div>
+              <section class="signup-step" data-signup-step="0" aria-labelledby="signup-step-title-0">
+                <h3 id="signup-step-title-0" class="signup-step-title">Quel espace souhaitez-vous rejoindre ?</h3>
+                <p class="signup-step-description">Votre profil détermine les services et le portail adaptés à vos besoins.</p>
+                <label class="field full-width">Nom complet<input id="signup-full-name" name="signupFullName" autocomplete="name" required placeholder="Ex. Awa Ndiaye"></label>
+                <label class="field full-width">Type de profil<select id="signup-profile-type" name="signupProfileType" required><option value="entrepreneur">Entrepreneur — financement et accompagnement</option><option value="job_seeker">Demandeur d'emploi — valoriser mon profil</option><option value="recruiter">Recruteur — rechercher des candidats</option></select></label>
+                <div class="signup-step-actions"><span></span><button class="button button-primary" type="button" data-signup-next>Suivant <span>↗</span></button></div>
+              </section>
+              <section class="signup-step hidden" data-signup-step="1" aria-labelledby="signup-step-title-1">
+                <h3 id="signup-step-title-1" class="signup-step-title">Comment vous contacter ?</h3>
+                <p class="signup-step-description">Indiquez vos coordonnées, votre ville et votre quartier.</p>
+                <label class="field">Adresse e-mail<input id="signup-email" name="signupEmail" type="email" autocomplete="email" required placeholder="vous@entreprise.com"></label>
+                <label class="field">Téléphone<input id="signup-phone" name="signupPhone" type="tel" autocomplete="tel" required minlength="7" maxlength="40" placeholder="+221 77 000 00 00"></label>
+                <label class="field full-width">Ville<select id="signup-city" name="signupCity" required><option value="">Choisir une ville</option></select></label>
+                <label class="field hidden" id="signup-city-custom-field">Précisez la ville<input id="signup-city-custom" name="signupCityCustom" maxlength="120" placeholder="Nom de la ville"></label>
+                <label class="field full-width">Quartier<input id="signup-neighborhood" name="signupNeighborhood" list="signup-neighborhood-options" required minlength="2" maxlength="120" placeholder="Choisissez la ville pour voir les suggestions"><datalist id="signup-neighborhood-options"></datalist><small class="helper-text">Suggestions adaptées à la ville choisie ; vous pouvez saisir un autre quartier.</small></label>
+                <div class="signup-step-actions"><button class="button button-ghost" type="button" data-signup-prev>Précédent</button><button class="button button-primary" type="button" data-signup-next>Suivant <span>↗</span></button></div>
+              </section>
+              <section class="signup-step hidden" data-signup-step="2" aria-labelledby="signup-step-title-2">
+                <h3 id="signup-step-title-2" class="signup-step-title">Votre activité et votre compte</h3>
+                <p class="signup-step-description">Complétez les informations propres à votre profil, puis choisissez un mot de passe.</p>
+                <div class="signup-type-fields" data-signup-profile="entrepreneur">
+                  <label class="field">Sexe<select id="signup-sex" name="signupSex" required><option value="">Choisir une réponse</option><option>Femme</option><option>Homme</option><option>Préfère ne pas répondre</option></select></label>
+                  <label class="field">Année de naissance<select id="signup-birth-year" name="signupBirthYear" required><option value="">Choisir une année</option></select></label>
+                  <label class="field full-width">Situation professionnelle<select id="signup-professional-situation" name="signupProfessionalSituation" required><option value="">Choisir une situation</option><option>Entrepreneur / indépendant</option><option>Salarié</option><option>Étudiant</option><option>Sans emploi</option><option>Autre</option></select></label>
+                </div>
+                <div class="signup-type-fields hidden" data-signup-profile="job_seeker">
+                  <label class="field">Domaine recherché<select id="signup-employment-domain" name="signupEmploymentDomain" required><option value="">Choisir un domaine</option></select></label>
+                  <label class="field">Poste recherché<input id="signup-job-title" name="signupJobTitle" required maxlength="150" placeholder="Ex. Assistante comptable"></label>
+                  <label class="field full-width">Compétences principales<textarea id="signup-skills" name="signupSkills" maxlength="3000" placeholder="Ex. Excel, accueil, gestion de stock"></textarea></label>
+                  <label class="field">Expérience<select id="signup-experience" name="signupExperience" required><option value="no_experience">Sans expérience</option><option value="beginner">Débutant(e)</option><option value="junior">Moins de 2 ans</option><option value="intermediate">2 à 5 ans</option><option value="experienced">Plus de 5 ans</option></select></label>
+                  <label class="field">Disponibilité<select id="signup-availability" name="signupAvailability" required><option value="immediate">Immédiate</option><option value="one_month">Sous un mois</option><option value="flexible">À convenir</option></select></label>
+                  <label class="role-option full-width"><input id="signup-publish-profile" name="signupPublishProfile" type="checkbox"><span><strong>Publier mon profil pour les recruteurs</strong><small>Votre profil et votre CV ne seront accessibles qu'aux recruteurs vérifiés. Vous pourrez retirer votre accord à tout moment. Le CV pourra être ajouté après la création du compte.</small></span></label>
+                </div>
+                <div class="signup-type-fields hidden" data-signup-profile="recruiter">
+                  <label class="field full-width">Entreprise / organisation<input id="signup-recruiter-company" name="signupRecruiterCompany" required maxlength="250"></label>
+                  <label class="field full-width">Secteur de recrutement<select id="signup-recruiter-sector" name="signupRecruiterSector" required><option value="">Choisir un secteur</option></select></label>
+                  <p class="helper-text full-width">Votre accès à la recherche de candidats sera activé après validation par l'équipe LIGUËËY.</p>
+                </div>
+                <label class="field full-width">Mot de passe<span class="password-input-wrap"><input id="signup-password" name="signupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum"><button class="password-toggle" type="button" data-toggle-password aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span></label>
+                <p id="password-strength" class="password-feedback" aria-live="polite">Le mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.</p>
+                <label class="field full-width">Confirmer le mot de passe<span class="password-input-wrap"><input id="signup-confirm-password" name="signupConfirmPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="Saisissez à nouveau le mot de passe"><button class="password-toggle" type="button" data-toggle-password aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span></label>
+                <p id="password-match" class="password-feedback" aria-live="polite">Confirmez votre mot de passe.</p>
+                <div class="signup-step-actions"><button class="button button-ghost" type="button" data-signup-prev>Précédent</button><button class="button button-primary" id="signup-submit" type="submit">Créer mon compte <span>↗</span></button></div>
+              </section>
+            </div>
+            <div id="auth-error" class="form-error hidden" role="alert"></div>
+          </form>
+          <div id="auth-success" class="auth-success hidden" role="status" aria-live="polite"><span class="auth-success-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg></span><strong>Compte créé !</strong><p>Redirection vers la connexion…</p></div>
+          <p class="auth-note">En continuant, vous acceptez que vos informations soient utilisées pour le traitement de votre demande.</p>
+        </div>
+        <div class="auth-bottom">Un projet sans entreprise formalisée ? <button class="text-button" data-auth-mode="signup">Commencez ici</button></div>
+      </section>
+    </div>
+
+    <div id="app-view" class="app-layout hidden">
+      <aside class="sidebar">
+        <a class="brand brand-dark sidebar-brand" href="#"><span class="brand-mark">L</span><span>LIGUËËY<span class="brand-dot">.</span></span></a>
+        <div class="workspace-label">ESPACE <span id="workspace-role">DEMANDEUR</span></div>
+        <nav id="main-nav" class="main-nav" aria-label="Navigation principale"></nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-icon">♡</span><strong>Besoin d'un coup de main ?</strong><p>Notre équipe vous accompagne à chaque étape.</p><a href="mailto:contact@ace.sn">Contacter l'équipe <span>↗</span></a></div>
+          <button class="profile-button" id="profile-button"><span class="avatar" id="user-avatar">A</span><span class="profile-meta"><strong id="user-name">Mon compte</strong><small id="user-email"></small></span><span class="profile-more">···</span></button>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar"><div class="breadcrumb"><span>LIGUËËY</span><span class="breadcrumb-sep">/</span><strong id="page-label">Vue d'ensemble</strong></div><div class="topbar-actions"><span class="live-dot">Espace sécurisé</span><button class="icon-button signout-button" id="signout-button" title="Se déconnecter" aria-label="Se déconnecter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"></path><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path></svg><span>Déconnexion</span></button></div></header>
+        <section id="page-content" class="page-content"></section>
+      </main>
+    </div>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <dialog id="app-dialog" class="app-dialog"><div id="dialog-content"></div></dialog>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script type="module" src="./src/app.js?v=20261215-multirole-portals-v2"></script>
+  </body>
+</html>
